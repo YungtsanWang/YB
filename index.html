@@ -30,6 +30,26 @@
       --light-gray:#f4f6f8;
     }
 
+    .lightbox-modal img,
+.book-viewer img {
+  transition: transform 0.12s ease-out;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.zoom-hint {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  color: #ddd;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 6px 12px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+    
     body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--light-gray);color:#333;}
 
     header{
