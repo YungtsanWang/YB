@@ -129,6 +129,43 @@
       box-shadow: 0 8px 20px rgba(0,0,0,.22);
     }
 
+    .book-card{
+      position: relative;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .book-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.22);
+    }
+
+    .book-card img{
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+      box-shadow: none;
+      border-radius: 0;
+      transform: none !important;
+    }
+
+    .book-badge{
+      display: block;
+      text-align: center;
+      background: var(--dark-gray);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-top: 3px solid var(--tech-green);
+    }
+
     .lightbox-modal {
       display: none;
       position: fixed;
@@ -175,6 +212,65 @@
       font-size: 14px;
       max-width: 80vw;
       text-align: center;
+    }
+
+    .book-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .book-modal.active {
+      display: flex;
+    }
+
+    .book-viewer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 92vw;
+      max-height: 92vh;
+    }
+
+    .book-viewer img {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .book-controls button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .book-close {
+      position: fixed;
+      top: 18px;
+      right: 26px;
+      font-size: 36px;
+      line-height: 1;
+      color: #fff;
+      background: transparent;
+      padding: 4px 12px;
+      cursor: pointer;
     }
 
     footer{
@@ -257,6 +353,10 @@
     <video controls><source src="/Video/What is IML.mp4" type="video/mp4"></video>
     <img src="/images/product1.jpg" alt="Product 1">
     <img src="/images/product2.jpg" alt="Product 2">
+    <div class="book-card" id="openSampleBook" role="button" tabindex="0" aria-label="Open Sample Book (20 Pages)">
+      <img src="/images/Sample book01.png" alt="Sample Book Cover">
+      <span class="book-badge">Sample Book (20 Pages) - Click to Browse</span>
+    </div>
     <video controls><source src="/Video/YB-RS-ST-4.mp4" type="video/mp4"></video>
     <video controls><source src="/Video/video1.mp4" type="video/mp4"></video>
     <video controls><source src="/Video/video2.mp4" type="video/mp4"></video>
@@ -364,6 +464,18 @@
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
 
+<div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Sample book viewer">
+  <button type="button" class="book-close" id="bookClose" aria-label="Close">&times;</button>
+  <div class="book-viewer">
+    <img id="bookPageImg" src="" alt="Sample book page">
+    <div class="book-controls">
+      <button type="button" id="prevPageBtn">Prev</button>
+      <span id="pageIndicator">1 / 20</span>
+      <button type="button" id="nextPageBtn">Next</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('successMsg');
@@ -395,7 +507,7 @@ form.addEventListener('submit', function(event) {
   const modalImg = document.getElementById('lightboxImg');
   const modalCaption = document.getElementById('lightboxCaption');
   const closeBtn = document.getElementById('lightboxClose');
-  const galleryImgs = document.querySelectorAll('.product-grid img');
+  const galleryImgs = document.querySelectorAll('.product-grid > img');
 
   function openLightbox(img) {
     modalImg.src = img.currentSrc || img.src;
@@ -428,6 +540,86 @@ form.addEventListener('submit', function(event) {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && modal.classList.contains('active')) {
       closeLightbox();
+    }
+  });
+})();
+
+(function() {
+  const bookPages = Array.from({ length: 20 }, (_, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return `/images/Sample book${num}.png`;
+  });
+
+  let currentIndex = 0;
+  const openTrigger = document.getElementById('openSampleBook');
+  const bookModal = document.getElementById('bookModal');
+  const bookPageImg = document.getElementById('bookPageImg');
+  const pageIndicator = document.getElementById('pageIndicator');
+  const prevBtn = document.getElementById('prevPageBtn');
+  const nextBtn = document.getElementById('nextPageBtn');
+  const closeBtn = document.getElementById('bookClose');
+
+  function renderPage() {
+    bookPageImg.src = bookPages[currentIndex];
+    bookPageImg.alt = `Sample book page ${currentIndex + 1} of ${bookPages.length}`;
+    pageIndicator.textContent = `${currentIndex + 1} / ${bookPages.length}`;
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === bookPages.length - 1;
+  }
+
+  function openBook(index = 0) {
+    currentIndex = index;
+    renderPage();
+    bookModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBook() {
+    bookModal.classList.remove('active');
+    bookPageImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  openTrigger.addEventListener('click', () => openBook(0));
+  openTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openBook(0);
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderPage();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < bookPages.length - 1) {
+      currentIndex++;
+      renderPage();
+    }
+  });
+
+  closeBtn.addEventListener('click', closeBook);
+
+  bookModal.addEventListener('click', (e) => {
+    if (e.target === bookModal) {
+      closeBook();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!bookModal.classList.contains('active')) return;
+    if (e.key === 'Escape') closeBook();
+    if (e.key === 'ArrowLeft' && currentIndex > 0) {
+      currentIndex--;
+      renderPage();
+    }
+    if (e.key === 'ArrowRight' && currentIndex < bookPages.length - 1) {
+      currentIndex++;
+      renderPage();
     }
   });
 })();
