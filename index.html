@@ -32,10 +32,17 @@
 
     .lightbox-modal img,
     .book-viewer img {
-      transition: transform 0.12s ease-out;
+      transition: transform 0.1s ease-out;
       transform-origin: center center;
       user-select: none;
       -webkit-user-drag: none;
+      touch-action: none;
+    }
+
+    .lightbox-modal img.dragging,
+    .book-viewer img.dragging {
+      transition: none;
+      cursor: grabbing !important;
     }
 
     .zoom-hint {
@@ -48,6 +55,7 @@
       padding: 6px 12px;
       border-radius: 4px;
       pointer-events: none;
+      z-index: 2200;
     }
 
     body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--light-gray);color:#333;}
@@ -196,6 +204,7 @@
       justify-content: center;
       padding: 24px;
       box-sizing: border-box;
+      overflow: hidden;
     }
 
     .lightbox-modal.active {
@@ -221,6 +230,7 @@
       background: transparent;
       padding: 4px 12px;
       cursor: pointer;
+      z-index: 2200;
     }
 
     .lightbox-caption {
@@ -232,6 +242,7 @@
       font-size: 14px;
       max-width: 80vw;
       text-align: center;
+      z-index: 2200;
     }
 
     .book-modal {
@@ -244,6 +255,7 @@
       justify-content: center;
       padding: 20px;
       box-sizing: border-box;
+      overflow: hidden;
     }
 
     .book-modal.active {
@@ -274,6 +286,8 @@
       gap: 16px;
       color: #fff;
       font-size: 14px;
+      position: relative;
+      z-index: 2200;
     }
 
     .book-controls button:disabled {
@@ -291,6 +305,7 @@
       background: transparent;
       padding: 4px 12px;
       cursor: pointer;
+      z-index: 2200;
     }
 
     footer{
@@ -479,14 +494,14 @@
 </footer>
 
 <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="zoom-hint" id="lightboxZoom">100% (Scroll to zoom, double-click to reset)</div>
+  <div class="zoom-hint" id="lightboxZoom">100% (Scroll to zoom, drag when zoomed, double-click to reset)</div>
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
   <img id="lightboxImg" src="" alt="">
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
 
 <div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Sample book viewer">
-  <div class="zoom-hint" id="bookZoom">100% (Scroll to zoom, double-click to reset)</div>
+  <div class="zoom-hint" id="bookZoom">100% (Scroll to zoom, drag when zoomed, double-click to reset)</div>
   <button type="button" class="book-close" id="bookClose" aria-label="Close">&times;</button>
   <div class="book-viewer">
     <img id="bookPageImg" src="" alt="Sample book page">
@@ -525,23 +540,52 @@ form.addEventListener('submit', function(event) {
 });
 
 (function() {
-  function createZoomController(imgEl, hintEl) {
+  function createPanZoomController(imgEl, hintEl) {
     let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let hasDragged = false;
+    let startX = 0;
+    let startY = 0;
+    let originX = 0;
+    let originY = 0;
+
     const minScale = 1;
     const maxScale = 4;
     const step = 0.2;
 
-    function applyScale() {
-      imgEl.style.transform = `scale(${scale.toFixed(2)})`;
-      if (hintEl) {
-        const pct = Math.round(scale * 100);
-        hintEl.textContent = `${pct}% (Scroll to zoom, double-click to reset)`;
+    function updateCursor() {
+      if (isDragging) {
+        imgEl.style.cursor = 'grabbing';
+      } else if (scale > 1) {
+        imgEl.style.cursor = 'grab';
+      } else {
+        imgEl.style.cursor = 'zoom-in';
       }
     }
 
-    function resetZoom() {
+    function applyTransform() {
+      if (scale <= 1) {
+        translateX = 0;
+        translateY = 0;
+      }
+      imgEl.style.transform = `translate(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px) scale(${scale.toFixed(2)})`;
+      updateCursor();
+      if (hintEl) {
+        const pct = Math.round(scale * 100);
+        hintEl.textContent = `${pct}% (Scroll to zoom, drag when zoomed, double-click to reset)`;
+      }
+    }
+
+    function reset() {
       scale = 1;
-      applyScale();
+      translateX = 0;
+      translateY = 0;
+      isDragging = false;
+      hasDragged = false;
+      imgEl.classList.remove('dragging');
+      applyTransform();
     }
 
     function handleWheel(e) {
@@ -553,13 +597,63 @@ form.addEventListener('submit', function(event) {
       } else if (e.deltaY > 0) {
         scale = Math.max(minScale, scale - step);
       }
-      applyScale();
+      applyTransform();
     }
 
-    imgEl.addEventListener('wheel', handleWheel, { passive: false });
-    imgEl.addEventListener('dblclick', resetZoom);
+    imgEl.addEventListener('pointerdown', function(e) {
+      if (scale <= 1) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      hasDragged = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      originX = translateX;
+      originY = translateY;
+      imgEl.classList.add('dragging');
+      updateCursor();
+      imgEl.setPointerCapture(e.pointerId);
+    });
 
-    return { resetZoom, handleWheel };
+    imgEl.addEventListener('pointermove', function(e) {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        hasDragged = true;
+      }
+      translateX = originX + dx;
+      translateY = originY + dy;
+      applyTransform();
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      imgEl.classList.remove('dragging');
+      updateCursor();
+      if (e && imgEl.hasPointerCapture && imgEl.hasPointerCapture(e.pointerId)) {
+        imgEl.releasePointerCapture(e.pointerId);
+      }
+      if (hasDragged) {
+        setTimeout(() => { hasDragged = false; }, 0);
+      }
+    }
+
+    imgEl.addEventListener('pointerup', endDrag);
+    imgEl.addEventListener('pointercancel', endDrag);
+
+    imgEl.addEventListener('dblclick', function(e) {
+      e.stopPropagation();
+      reset();
+    });
+
+    updateCursor();
+
+    return {
+      reset,
+      handleWheel,
+      wasDragged: () => hasDragged
+    };
   }
 
   // 1. 单图放大弹窗
@@ -569,16 +663,16 @@ form.addEventListener('submit', function(event) {
   const lightboxZoomEl = document.getElementById('lightboxZoom');
   const closeBtn = document.getElementById('lightboxClose');
   const galleryImgs = document.querySelectorAll('.product-grid > img');
-  const lightboxZoom = createZoomController(modalImg, lightboxZoomEl);
+  const lightboxController = createPanZoomController(modalImg, lightboxZoomEl);
 
   modal.addEventListener('wheel', function(e) {
     if (modal.classList.contains('active')) {
-      lightboxZoom.handleWheel(e);
+      lightboxController.handleWheel(e);
     }
   }, { passive: false });
 
   function openLightbox(img) {
-    lightboxZoom.resetZoom();
+    lightboxController.reset();
     modalImg.src = img.currentSrc || img.src;
     modalImg.alt = img.alt || '';
     modalCaption.textContent = img.alt || '';
@@ -589,7 +683,7 @@ form.addEventListener('submit', function(event) {
   function closeLightbox() {
     modal.classList.remove('active');
     modalImg.src = '';
-    lightboxZoom.resetZoom();
+    lightboxController.reset();
     document.body.style.overflow = '';
   }
 
@@ -602,7 +696,7 @@ form.addEventListener('submit', function(event) {
   closeBtn.addEventListener('click', closeLightbox);
 
   modal.addEventListener('click', function(e) {
-    if (e.target === modal) {
+    if (e.target === modal && !lightboxController.wasDragged()) {
       closeLightbox();
     }
   });
@@ -622,16 +716,16 @@ form.addEventListener('submit', function(event) {
   const prevBtn = document.getElementById('prevPageBtn');
   const nextBtn = document.getElementById('nextPageBtn');
   const bookCloseBtn = document.getElementById('bookClose');
-  const bookZoom = createZoomController(bookPageImg, bookZoomEl);
+  const bookController = createPanZoomController(bookPageImg, bookZoomEl);
 
   bookModal.addEventListener('wheel', function(e) {
     if (bookModal.classList.contains('active')) {
-      bookZoom.handleWheel(e);
+      bookController.handleWheel(e);
     }
   }, { passive: false });
 
   function renderPage() {
-    bookZoom.resetZoom();
+    bookController.reset();
     bookPageImg.src = bookPages[currentIndex];
     bookPageImg.alt = `Sample book page ${currentIndex + 1} of ${bookPages.length}`;
     pageIndicator.textContent = `${currentIndex + 1} / ${bookPages.length}`;
@@ -649,7 +743,7 @@ form.addEventListener('submit', function(event) {
   function closeBook() {
     bookModal.classList.remove('active');
     bookPageImg.src = '';
-    bookZoom.resetZoom();
+    bookController.reset();
     document.body.style.overflow = '';
   }
 
@@ -678,7 +772,7 @@ form.addEventListener('submit', function(event) {
   bookCloseBtn.addEventListener('click', closeBook);
 
   bookModal.addEventListener('click', (e) => {
-    if (e.target === bookModal) {
+    if (e.target === bookModal && !bookController.wasDragged()) {
       closeBook();
     }
   });
