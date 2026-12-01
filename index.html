@@ -2,9 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="YB Intelligent Technology (Taizhou) Co., Ltd. is a professional IML in-mold labeling system solution provider, offering IML robots, labeling mechanisms, and full injection molding IML automation integration services.">
   <meta name="keywords" content="IML, In-Mold Labeling, IML system, IML robot, Injection Molding, IML automation">
   <title>IML(In-Mold Labeling) IMI(In-Mold Inserting) IMD(In-Mold Decoration) IMF(In-Mold Forming) Preform Take-Out System Solutions Expert | YB Intelligent Technology (Taizhou) Co., Ltd.</title>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YB Intelligent Technology">
+  <meta property="og:title" content="IML System & Robot Solutions | YB Intelligent Technology">
+  <meta property="og:description" content="Professional IML in-mold labeling system solution provider offering IML robots, labeling mechanisms, and full injection molding automation integration.">
+  <meta property="og:url" content="https://www.yb-int.com/">
+  <meta property="og:image" content="https://www.yb-int.com/images/logo.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "YB Intelligent Technology (Taizhou) Co., Ltd.",
+    "url": "https://www.yb-int.com/",
+    "logo": "https://www.yb-int.com/images/logo.png",
+    "email": "wyc@yb-int.com",
+    "telephone": "+86-13732354055",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Taizhou",
+      "addressRegion": "Zhejiang",
+      "addressCountry": "CN"
+    }
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="/images/logo.png">
   <link rel="shortcut icon" href="/images/logo.png">
@@ -28,6 +56,10 @@
       --mid-gray:#3a3f45;
       --tech-green:#2bb673;
       --light-gray:#f4f6f8;
+    }
+
+    html{
+      scroll-behavior: smooth;
     }
 
     .lightbox-modal img,
@@ -128,6 +160,16 @@
     .section{
       margin-top:60px;
       scroll-margin-top:120px;
+    }
+
+    .contact-links a{
+      color:var(--tech-green);
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .contact-links a:hover{
+      text-decoration:underline;
     }
 
     .product-grid{
@@ -308,6 +350,62 @@
       z-index: 2200;
     }
 
+    /* 蜜罐字段隐藏 */
+    .hp-field{
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 悬浮快捷按钮 */
+    .float-actions{
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .float-btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 22px;
+      background: var(--dark-gray);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .float-btn:hover{
+      transform: translateY(-2px);
+      background: var(--mid-gray);
+      opacity: 1;
+    }
+
+    .float-btn.whatsapp{
+      background: var(--tech-green);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .float-btn.whatsapp:hover{
+      background: #239d62;
+    }
+
     footer{
       background:var(--dark-gray);
       color:#aaa;
@@ -349,6 +447,22 @@
       color:green;
       margin-top:14px;
       font-weight:600;
+    }
+
+    @media (max-width: 600px){
+      header{
+        padding: 10px 16px;
+      }
+      .float-actions{
+        right: 12px;
+        bottom: 14px;
+        gap: 8px;
+      }
+      .float-btn{
+        height: 38px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -463,11 +577,13 @@
 <section id="contact" class="section">
   <h2>Contact Us</h2>
 
-  <p>If you have any questions or cooperation intentions, feel free to contact us.</p>
-  <p>Contact Person: Manager Wang</p>
-  <p>Phone: +86 13732354055</p>
-  <p>WhatsApp: +86 13732354055</p>
-  <p>Email: wyc@yb-int.com</p>
+  <div class="contact-links">
+    <p>If you have any questions or cooperation intentions, feel free to contact us.</p>
+    <p>Contact Person: Manager Wang</p>
+    <p>Phone: <a href="tel:+8613732354055">+86 13732354055</a></p>
+    <p>WhatsApp: <a href="https://wa.me/8613732354055" target="_blank" rel="noopener noreferrer">+86 13732354055</a></p>
+    <p>Email: <a href="mailto:wyc@yb-int.com">wyc@yb-int.com</a></p>
+  </div>
 
   <form id="contactForm">
     <input type="text" name="name" placeholder="Name" required>
@@ -476,7 +592,13 @@
     <input type="tel" name="phone" placeholder="Phone" required>
     <textarea name="message" placeholder="Message" required></textarea>
 
-    <button type="submit">Submit</button>
+    <!-- 蜜罐字段：正常用户不可见，机器人自动填写会被拦截 -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="websiteField">Website</label>
+      <input type="text" id="websiteField" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" id="submitBtn">Submit</button>
   </form>
 
   <div class="success-msg" id="successMsg">
@@ -492,6 +614,13 @@
   <p>© 2025 YB Intelligent Technology (Taizhou) Co., Ltd. All rights reserved |</p>
   <p>Address: Taizhou, Zhejiang Province | Phone: +86 13732354055 | Email: wyc@yb-int.com</p>
 </footer>
+
+<!-- 悬浮快捷按钮 -->
+<div class="float-actions" aria-label="Quick contact actions">
+  <a class="float-btn whatsapp" href="https://wa.me/8613732354055" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="float-btn" href="mailto:wyc@yb-int.com">Email</a>
+  <button type="button" class="float-btn" id="backToTopBtn" title="Back to top" aria-label="Back to top">Top</button>
+</div>
 
 <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
   <div class="zoom-hint" id="lightboxZoom">100% (Scroll to zoom, drag when zoomed, double-click to reset)</div>
@@ -515,12 +644,41 @@
 
 <script>
 const form = document.getElementById('contactForm');
-const msg = document.getElementById('successMsg');
+const submitBtn = document.getElementById('submitBtn');
+const successMsg = document.getElementById('successMsg');
+const errorMsg = document.getElementById('errorMsg');
+const websiteInput = document.getElementById('websiteField');
+const formOpenedAt = Date.now();
+
+function showError(text) {
+  successMsg.style.display = 'none';
+  errorMsg.textContent = text || 'Submission failed. Please try again later or contact us directly via email.';
+  errorMsg.style.display = 'block';
+}
 
 form.addEventListener('submit', function(event) {
   event.preventDefault();
+  successMsg.style.display = 'none';
+  errorMsg.style.display = 'none';
+
+  // 1. 蜜罐检测：隐藏字段被填入内容则视为机器人提交
+  if (websiteInput && websiteInput.value.trim() !== '') {
+    showError('Submission blocked. Please contact us directly via email or WhatsApp.');
+    return;
+  }
+
+  // 2. 时间检测：页面打开不足 2 秒即提交，拦截秒填脚本
+  if (Date.now() - formOpenedAt < 2000) {
+    showError('Please take a moment to review your message before submitting.');
+    return;
+  }
 
   const formData = new FormData(form);
+  formData.delete('website');
+
+  submitBtn.disabled = true;
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.textContent = 'Submitting...';
 
   fetch("https://formspree.io/f/xykekbvw", {
     method: "POST",
@@ -528,15 +686,27 @@ form.addEventListener('submit', function(event) {
     headers: { "Accept": "application/json" }
   }).then(function(response) {
     if (response.ok) {
-      msg.style.display = "block";
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'block';
       form.reset();
-      setTimeout(() => { msg.style.display = "none"; }, 5000);
+      setTimeout(() => { successMsg.style.display = 'none'; }, 6000);
     } else {
-      alert("Submission failed. Please try again later.");
+      return response.json().catch(() => ({})).then(function(data) {
+        const detail = data && data.error ? `Submission failed (${data.error}). Please try again or email wyc@yb-int.com.` : 'Submission failed. Please try again later or contact us directly via email.';
+        showError(detail);
+      });
     }
-  }).catch(function(error) {
-    alert("Submission failed. Please check your network.");
+  }).catch(function() {
+    showError('Network error. Please check your connection or contact us directly via email or WhatsApp.');
+  }).finally(function() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
   });
+});
+
+// 回到顶部按钮
+document.getElementById('backToTopBtn').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 (function() {
