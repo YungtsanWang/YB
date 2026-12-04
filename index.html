@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#20282b">
-  <meta name="description" content="YB Intelligent Technology designs and manufactures IML robots, in-mold labeling systems and customized injection molding automation solutions for plastic packaging manufacturers.">
-  <meta name="keywords" content="IML robot, IML system, in-mold labeling machine, in-mold labeling system, top entry IML robot, side entry IML robot, injection molding automation">
+  <meta name="description" content="YB Intelligent Technology provides IML robots, in-mold labeling systems, related IMD, IMI and IMF process automation, PET preform take-out and customized injection molding automation solutions.">
+  <meta name="keywords" content="IML robot, IML system, in-mold labeling, IMD, in-mold decoration, IMI, in-mold inserting, IMF, in-mold film, PET preform take-out, injection molding automation">
   <meta name="author" content="YB Intelligent Technology (Taizhou) Co., Ltd.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <title>IML Robots & In-Mold Labeling Systems Manufacturer | YB Intelligent</title>
@@ -226,6 +226,78 @@
     .process-step h3 { margin: 8px 0 5px; font-size: 15px; }
     .process-step p { margin: 0; color: var(--muted); font-size: 12px; }
 
+    /* Related technologies: text-only cards, no image assets required */
+    .technology-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .technology-card {
+      position: relative;
+      min-height: 225px;
+      padding: 25px 24px 23px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .technology-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37,173,112,.45);
+      box-shadow: var(--shadow);
+    }
+    .technology-card::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      bottom: -48px;
+      width: 125px;
+      height: 125px;
+      border: 1px solid rgba(37,173,112,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(37,173,112,.035), 0 0 0 36px rgba(37,173,112,.025);
+      pointer-events: none;
+    }
+    .technology-kicker {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .technology-card h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+    .technology-card .technology-full-name {
+      margin: 0 0 12px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .technology-card p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .technology-note {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      background: var(--green-pale);
+      color: #43514b;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
     /* Applications and engineering */
     .application-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .application-card { min-height: 170px; padding: 23px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
@@ -339,6 +411,7 @@
       .header-actions { gap: 10px; }
       .nav-cta { display: none; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .application-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
@@ -365,6 +438,8 @@
       .trust-item:last-child { border-bottom: 0; }
       .section { padding: 66px 0; }
       .product-grid, .media-feature-grid { grid-template-columns: 1fr; }
+      .technology-grid { grid-template-columns: 1fr; }
+      .technology-card { min-height: 0; }
       .product-media { height: 230px; }
       .solution-layout, .why-layout, .about-panel, .contact-layout { grid-template-columns: 1fr; gap: 30px; }
       .solution-visual video, .solution-visual img { min-height: 240px; }
@@ -406,6 +481,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#products">Products</a>
         <a href="#solutions">IML Solutions</a>
+        <a href="#related-technologies">Related Technologies</a>
         <a href="#applications">Applications</a>
         <a href="#engineering">Engineering</a>
         <a href="#why-us">Why Us</a>
@@ -555,6 +631,85 @@
           <article class="process-step"><span class="process-number">STEP 02</span><h3>IML Robot</h3><p>Label and product handling motion.</p></article>
           <article class="process-step"><span class="process-number">STEP 03</span><h3>Label Insertion</h3><p>Label magazine and insertion mechanism.</p></article>
           <article class="process-step"><span class="process-number">STEP 04</span><h3>Take-Out &amp; Conveying</h3><p>Product transfer and downstream handling.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section alt" id="related-technologies">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Related Technologies &amp; Applications</span>
+          <h2>Beyond IML: Related In-Mold Technologies</h2>
+          <p>
+            In addition to our core focus on In-Mold Labeling (IML), we also work with related
+            in-mold processes and injection molding automation applications. The following
+            technologies represent relevant process areas and potential automation applications.
+          </p>
+        </div>
+
+        <div class="technology-grid">
+          <article class="technology-card">
+            <span class="technology-kicker">01 · Decoration</span>
+            <h3>IMD</h3>
+            <p class="technology-full-name">In-Mold Decoration</p>
+            <p>
+              A decorative molding process that integrates printed films, patterns or surface
+              finishes with plastic components during molding. Depending on the process,
+              decoration may be transferred from a film or integrated with the molded part.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-kicker">02 · Insert Molding</span>
+            <h3>IMI</h3>
+            <p class="technology-full-name">In-Mold Inserting</p>
+            <p>
+              A process in which inserts such as metal parts, plastic components or functional
+              elements are positioned in the mold before injection. The injected material then
+              combines with the insert to form an integrated component.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-kicker">03 · Film Decoration</span>
+            <h3>IMF</h3>
+            <p class="technology-full-name">In-Mold Film</p>
+            <p>
+              A film-based decoration process in which a pre-printed or formed film is placed
+              in the mold and integrated with the plastic part during injection molding.
+              Terminology and process details may vary by industry and supplier.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-kicker">04 · Preform Handling</span>
+            <h3>PET Preform Take-Out</h3>
+            <p class="technology-full-name">Injection Molding Preform Take-Out Systems</p>
+            <p>
+              Automated removal and handling of PET preforms after injection molding, including
+              transfer, orientation and connection with downstream cooling, inspection or
+              conveying processes where required.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-kicker">05 · Production Automation</span>
+            <h3>Injection Molding Automation</h3>
+            <p class="technology-full-name">Robotic Take-Out &amp; Part Handling</p>
+            <p>
+              Automation for injection molding production, including robot take-out, part
+              transfer, conveying, sorting, inspection and customized handling systems designed
+              around the machine, mold and production layout.
+            </p>
+          </article>
+        </div>
+
+        <div class="technology-note">
+          <strong>Technical note:</strong> IML remains our core business focus. IMD, IMI and IMF
+          refer to related in-mold process categories, and their exact definitions or process
+          boundaries can differ between applications. Equipment configuration is determined
+          according to the actual product, film or insert, mold and molding process.
         </div>
       </div>
     </section>
