@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#20282b">
-  <meta name="description" content="夜白智能科技专注于模内贴标（IML）机械手、上标系统及注塑自动化集成，为塑料包装制造企业提供定制化设备与解决方案。">
-  <meta name="keywords" content="模内贴标, 膜内贴标, IML机械手, IML系统, 模内贴标机, 顶入式上标系统, 侧入式上标系统, 注塑自动化">
+  <meta name="description" content="夜白智能科技专注于模内贴标（IML）机械手、上标系统及注塑自动化，并提供模内装饰（IMD）、模内嵌件（IMI）、模内薄膜（IMF）和PET瓶坯取出等相关自动化技术方案。">
+  <meta name="keywords" content="模内贴标, 膜内贴标, IML, IML机械手, IML系统, 模内贴标机, 顶入式上标系统, 顶入式标仓, 顶入模内贴标仓, 侧入式上标系统, 侧入式标仓, 侧入模内贴标仓, 侧入IML标仓, In-Mold Labeling, In-Mould Labeling, IML Robot, IML System, IML Automation, 注塑自动化, 注塑机械手, 注塑机械手取出, PET瓶坯取出, PET瓶坯机械手, PET Preform Take-Out, 模内装饰, IMD, In-Mold Decoration, 模内嵌件, IMI, In-Mold Inserting, 模内薄膜, IMF, In-Mold Film">
   <meta name="author" content="夜白智能科技 (Taizhou) Co., Ltd.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <title>模内贴标（IML）机械手及上标系统解决方案 | 夜白智能科技</title>
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="夜白智能科技">
   <meta property="og:title" content="模内贴标（IML）机械手及上标系统 | 夜白智能科技">
-  <meta property="og:description" content="提供模内贴标机械手、顶入式与侧入式上标系统，以及注塑自动化定制集成解决方案。">
+  <meta property="og:description" content="提供模内贴标机械手、顶入式与侧入式上标系统，以及模内装饰、模内嵌件、模内薄膜、PET瓶坯取出和注塑自动化集成相关技术方案。">
   <meta property="og:url" content="https://www.yb-int.com/cn/">
   <meta property="og:image" content="https://www.yb-int.com/images/product1.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -241,6 +241,25 @@
     .engineering-card h3 { margin: 10px 0 8px; font-size: 18px; }
     .engineering-card p { margin: 0; color: var(--muted); font-size: 14px; }
 
+    /* 相关模内工艺与注塑自动化技术 */
+    .technology-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .technology-card {
+      padding: 25px; border: 1px solid var(--line); border-radius: 13px;
+      background: #fff; box-shadow: 0 5px 20px rgba(25,42,36,.035);
+    }
+    .technology-code {
+      display: inline-block; margin-bottom: 8px; color: var(--green-dark);
+      font-size: 12px; font-weight: 900; letter-spacing: .12em;
+    }
+    .technology-card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+    .technology-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .technology-note {
+      margin-top: 20px; padding: 15px 18px; border-left: 3px solid var(--green);
+      background: var(--green-pale); color: #40514a; font-size: 13px;
+    }
+
     /* Why and about */
     .why-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .why-intro h2 { margin: 12px 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; }
@@ -340,6 +359,7 @@
       .nav-cta { display: none; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
       .application-grid { grid-template-columns: repeat(2, 1fr); }
+      .technology-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
       :root { --header-height: 72px; }
@@ -369,7 +389,7 @@
       .solution-layout, .why-layout, .about-panel, .contact-layout { grid-template-columns: 1fr; gap: 30px; }
       .solution-visual video, .solution-visual img { min-height: 240px; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .engineering-grid { grid-template-columns: 1fr; }
+      .engineering-grid, .technology-grid { grid-template-columns: 1fr; }
       .why-list { grid-template-columns: 1fr; }
       .about-image img { height: 260px; }
       .contact-form { padding: 22px 17px; }
@@ -406,6 +426,7 @@
       <nav class="main-nav" id="mainNav" aria-label="主导航">
         <a href="#products">产品</a>
         <a href="#solutions">模内贴标解决方案</a>
+        <a href="#related-technologies">相关技术</a>
         <a href="#applications">应用领域</a>
         <a href="#engineering">工程与集成</a>
         <a href="#why-us">选择我们的理由</a>
@@ -559,6 +580,56 @@
       </div>
     </section>
 
+    <section class="section" id="related-technologies">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">相关技术与应用</span>
+          <h2>模内成型工艺及注塑自动化技术</h2>
+          <p>除模内贴标（IML）外，注塑成型领域还包括多种模内装饰、嵌件成型及制品取出工艺。我们持续关注相关技术，并可根据具体产品、模具和生产流程，沟通配套机械手及自动化集成需求。</p>
+        </div>
+
+        <div class="technology-grid">
+          <article class="technology-card">
+            <span class="technology-code">IMD · IN-MOLD DECORATION</span>
+            <h3>模内装饰（IMD）</h3>
+            <p>将带有装饰图案或功能性印刷层的薄膜与注塑成型过程结合，使装饰层在成型过程中与塑料制品结合。常见于家电面板、汽车内饰件及消费电子外观件等产品。</p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-code">IMI · IN-MOLD INSERTING</span>
+            <h3>模内嵌件 / 插入成型（IMI）</h3>
+            <p>将金属件、塑料件、电子元件或其他预制嵌件放入模具，再通过注塑使其与塑料基体结合。应用包括带金属嵌件的结构件、连接件及功能集成零部件。</p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-code">IMF · IN-MOLD FILM</span>
+            <h3>模内薄膜工艺（IMF）</h3>
+            <p>使用预先印刷或成型的薄膜作为产品表面层，在模内与注塑材料结合，形成具有装饰或表面功能的制品。具体工艺形式和名称会因行业及供应商的定义而有所不同。</p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-code">PET PREFORM TAKE-OUT</span>
+            <h3>PET 瓶坯取出</h3>
+            <p>用于 PET 瓶坯注塑成型后的自动取出、转移及排列。可根据瓶坯规格、模具腔数和注塑机布局，配置专用取出机械手、夹具及输送机构。</p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-code">INJECTION MOLDING TAKE-OUT</span>
+            <h3>注塑制品取出自动化</h3>
+            <p>通过伺服机械手或专用自动化机构，将注塑完成的制品从模具中取出，并执行定向、分料、摆盘、输送或后续工序衔接。</p>
+          </article>
+
+          <article class="technology-card">
+            <span class="technology-code">INJECTION MOLDING AUTOMATION</span>
+            <h3>注塑周边自动化</h3>
+            <p>围绕注塑生产线集成制品取出、剪切、检测、输送、堆叠及包装等工序，提升生产流程的连续性与自动化水平。</p>
+          </article>
+        </div>
+
+        <p class="technology-note">说明：IMD、IMI、IMF 等术语在不同应用领域可能存在定义或使用习惯上的差异。实际设备方案应以产品结构、材料、薄膜或嵌件形式及具体成型工艺为准。夜白智能目前以 IML 模内贴标设备及系统集成为核心业务，其他工艺可根据项目需求评估配套自动化方案。</p>
+      </div>
+    </section>
+
     <section class="section" id="applications">
       <div class="container">
         <div class="section-heading">
@@ -665,7 +736,7 @@
         <p>中国浙江省台州市临海市古城街道 · +86 137 3235 4055 · wyc@yb-int.com</p>
       </div>
       <nav class="footer-links" aria-label="页脚导航">
-        <a href="#products">产品</a><a href="#solutions">解决方案</a><a href="#about">关于我们</a><a href="#contact">联系我们</a><a href="/" lang="en">English</a>
+        <a href="#products">产品</a><a href="#solutions">解决方案</a><a href="#related-technologies">相关技术</a><a href="#about">关于我们</a><a href="#contact">联系我们</a><a href="/" lang="en">English</a>
       </nav>
     </div>
   </footer>
