@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.yb-int.com/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/product1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/"/>
@@ -9,6 +13,10 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/product1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/"/>
@@ -16,6 +24,11 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SPFP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-CupLidAssembly.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/"/>
@@ -23,6 +36,11 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SPFP.png</image:loc></image:image>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-CupLidAssembly.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/"/>
@@ -30,6 +48,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/iml-robot/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/iml-robot/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/iml-robot/"/>
@@ -37,6 +56,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/iml-robot/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-RS-Overview.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/iml-robot/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/iml-robot/"/>
@@ -44,6 +64,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/top-entry-iml-system/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/top-entry-iml-system/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/top-entry-iml-system/"/>
@@ -51,6 +72,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/top-entry-iml-system/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-FP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/top-entry-iml-system/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/top-entry-iml-system/"/>
@@ -58,6 +80,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/side-entry-iml-system/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/side-entry-iml-system/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/side-entry-iml-system/"/>
@@ -65,6 +88,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/side-entry-iml-system/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/side-entry-iml-system/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/side-entry-iml-system/"/>
@@ -72,6 +96,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/iml-label-magazine/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SPFP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/iml-label-magazine/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/iml-label-magazine/"/>
@@ -79,6 +104,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/iml-label-magazine/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-LC-SPFP.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/iml-label-magazine/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/iml-label-magazine/"/>
@@ -86,6 +112,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/products/customized-automation/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-CupLidAssembly.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/customized-automation/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/customized-automation/"/>
@@ -93,6 +120,7 @@
   </url>
   <url>
     <loc>https://www.yb-int.com/cn/products/customized-automation/</loc>
+    <image:image><image:loc>https://www.yb-int.com/images/YB-CupLidAssembly.png</image:loc></image:image>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.yb-int.com/products/customized-automation/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.yb-int.com/cn/products/customized-automation/"/>
